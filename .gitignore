@@ -1,0 +1,27 @@
+.venv/
+.env
+.env.*
+!.env.example
+!.env.production.example
+private_media/
+staticfiles/
+__pycache__/
+*.pyc
+*.log
+.demo-credentials.txt
+*.sql.gz
+*.zip
+
+qa-artifacts/
+backups/
+*.sql
+!deploy/mysql-provision.sql
+
+# Local generated credentials and database files
+.demo-credentials*
+*.sqlite3
+*.sqlite
+*.db
+.pytest_cache/
+.coverage
+htmlcov/

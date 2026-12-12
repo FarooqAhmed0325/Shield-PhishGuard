@@ -1,0 +1,19 @@
+[Unit]
+Description=Shield PhishGuard web service
+After=network.target mysql.service
+[Service]
+Type=simple
+User=phishguard
+Group=phishguard
+WorkingDirectory=/opt/phishguard/app
+ExecStart=/opt/phishguard/venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2 --timeout 60 --error-logfile - --capture-output
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/phishguard/app/private_media
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

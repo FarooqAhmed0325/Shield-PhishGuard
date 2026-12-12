@@ -1,0 +1,15 @@
+SHIELD PHISHGUARD — DPO-058
+
+1. Install Python 3.14 (64-bit; Python 3.12 also works) and MySQL Community Server 8.4.
+2. Open README.md and follow the Windows prerequisites.
+3. Run setup_local.cmd once. It generates private credentials and initializes MySQL.
+4. Run start_local.cmd.
+5. Open http://localhost:8000 (app) and http://localhost:8025 (test email).
+
+No default owner password is shipped. Setup asks you to choose one.
+Demo staff credentials appear in .demo-credentials.txt after setup.
+Mailpit for Windows AMD64 is bundled. Initial Python package installation needs internet.
+
+LOCAL_DEMO.md: complete walkthrough.
+docs/DEPLOYMENT.md: Hostinger Linux VPS instructions.
+docs/TEST_REPORT.md: actual checks and unverified platform-specific steps.

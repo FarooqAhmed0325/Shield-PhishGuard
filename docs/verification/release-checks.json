@@ -1,0 +1,30 @@
+[
+  {
+    "check": "production-check",
+    "exit_code": 0
+  },
+  {
+    "check": "configure-fresh",
+    "exit_code": 0
+  },
+  {
+    "check": "migrate-fresh",
+    "exit_code": 0
+  },
+  {
+    "check": "seed-fresh",
+    "exit_code": 0
+  },
+  {
+    "check": "seed-idempotent",
+    "exit_code": 0
+  },
+  {
+    "check": "backup",
+    "exit_code": 0
+  },
+  {
+    "check": "database and private-upload restore round-trip",
+    "exit_code": 0
+  }
+]

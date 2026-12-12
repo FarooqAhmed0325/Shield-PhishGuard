@@ -1,0 +1,13 @@
+Django==5.2.17
+mysqlclient==2.3.0
+python-dotenv==1.2.3
+cryptography==50.0.1
+pyotp==2.10.0
+Pillow==12.3.0
+reportlab==5.0.1
+bleach==6.4.0
+dnspython==2.8.0
+tzdata==2026.2
+
+# Pin the transitive dependency versions verified with this release.
+-c requirements-lock.txt

@@ -1,0 +1,5 @@
+PowerShell 7.4.6 on Linux:
+setup_local.ps1: syntax passed
+start_local.ps1: syntax passed
+Checked-command argument passing passed.
+This is not full Windows execution.

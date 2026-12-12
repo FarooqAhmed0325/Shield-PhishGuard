@@ -1,0 +1,19 @@
+[Unit]
+Description=Shield PhishGuard job worker
+After=network.target mysql.service
+[Service]
+Type=simple
+User=phishguard
+Group=phishguard
+WorkingDirectory=/opt/phishguard/app
+ExecStart=/opt/phishguard/venv/bin/python manage.py runworker
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/phishguard/app/private_media
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

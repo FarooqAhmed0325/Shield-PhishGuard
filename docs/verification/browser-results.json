@@ -1,0 +1,18 @@
+{
+  "passed": [
+    "Public landing page",
+    "Company admin login and dashboard",
+    "All company manager screens render",
+    "Cross-company dashboard denied",
+    "Campaign created, submitted, approved and scheduled through UI",
+    "Worker sent campaign into Mailpit",
+    "Simulation interaction and explicit report confirmation",
+    "CSV and PDF report downloads",
+    "Mobile dashboard has no page overflow",
+    "Employee read, server-graded quiz and certificate",
+    "Employee cannot browse staff",
+    "Employee suspicious-message report",
+    "Platform owner screens"
+  ],
+  "javascript_errors": []
+}

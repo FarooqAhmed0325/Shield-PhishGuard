@@ -1,0 +1,26 @@
+[
+  {
+    "command": "manage.py check",
+    "exit_code": 0
+  },
+  {
+    "command": "manage.py makemigrations --check --dry-run",
+    "exit_code": 0
+  },
+  {
+    "command": "manage.py test tests --keepdb --noinput --verbosity 2",
+    "exit_code": 0
+  },
+  {
+    "command": "manage.py collectstatic --noinput",
+    "exit_code": 0
+  },
+  {
+    "command": "manage.py runworker --once",
+    "exit_code": 0
+  },
+  {
+    "command": "manage.py check_readiness",
+    "exit_code": 0
+  }
+]

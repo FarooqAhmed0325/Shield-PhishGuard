@@ -1,0 +1,17 @@
+# Exact tested dependency closure, Python 3.14 / 3.12. Includes tzdata for Windows.
+asgiref==3.12.1
+bleach==6.4.0
+cffi==2.1.1
+charset-normalizer==3.5.1
+cryptography==50.0.1
+Django==5.2.17
+dnspython==2.8.0
+mysqlclient==2.3.0
+pillow==12.3.0
+pycparser==3.0
+PyOTP==2.10.0
+python-dotenv==1.2.3
+reportlab==5.0.1
+sqlparse==0.6.0
+tzdata==2026.2
+webencodings==0.6.1

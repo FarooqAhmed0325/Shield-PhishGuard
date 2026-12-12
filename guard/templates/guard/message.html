@@ -1,0 +1,1 @@
+{% extends 'guard/base.html' %}{% block content %}<section class="panel message-panel"><span class="brand-icon">P</span><h1>{{ title }}</h1><p>{{ text }}</p><a class="button" href="{% if user.is_authenticated %}{% url 'workspaces' %}{% else %}{% url 'login' %}{% endif %}">Continue to sign in</a></section>{% endblock %}

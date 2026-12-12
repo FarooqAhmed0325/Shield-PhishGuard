@@ -1,0 +1,3 @@
+-r requirements.txt
+# Optional browser verification only; not needed to run the application.
+playwright==1.51.0
