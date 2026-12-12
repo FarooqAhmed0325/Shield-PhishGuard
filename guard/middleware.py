@@ -1,4 +1,5 @@
 import logging,re
+from django.http import HttpResponseNotAllowed
 from django.utils import timezone
 from zoneinfo import ZoneInfo
 class RedactTokens(logging.Filter):
@@ -11,6 +12,11 @@ class SecurityMiddleware:
     def __init__(self,get_response): self.get_response=get_response
     def __call__(self,request):
         from django.conf import settings
+        if settings.PUBLIC_DEMO_MODE:
+            safe_methods=('GET','HEAD','OPTIONS')
+            auth_post=request.method=='POST' and request.path_info in ('/login/','/logout/')
+            if request.method not in safe_methods and not auth_post:
+                return HttpResponseNotAllowed(safe_methods)
         if settings.TRUST_PROXY_HEADERS:
             # Only enable behind the included Nginx config; Gunicorn must remain loopback-only.
             request.META['REMOTE_ADDR']=request.META.get('HTTP_X_REAL_IP',request.META.get('REMOTE_ADDR',''))

@@ -59,6 +59,7 @@ def domain_allowed(org,email):
     return bool(d and (d.verified_at or (settings.APP_ENV=='development' and settings.EMAIL_TRANSPORT=='mailpit' and org.demo and name.endswith('.example'))))
 
 def queue_notice(org,email,subject,text,key):
+    if settings.PUBLIC_DEMO_MODE:return None
     with transaction.atomic():
         msg,created=Outbox.objects.get_or_create(message_id=f'<{digest(key)}@phishguard.local>',defaults={'organization':org,'recipient':email,'subject':subject,'text':text})
         if created: Job.objects.create(organization=org,kind='mail',key=key,payload={'outbox':str(msg.pk)})

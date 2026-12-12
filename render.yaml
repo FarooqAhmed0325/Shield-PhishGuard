@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: shield-phishguard-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-production.txt
+    startCommand: python manage.py migrate --noinput && python manage.py bootstrap_public_demo && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
+    healthCheckPath: /healthz/
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PUBLIC_DEMO_MODE
+        value: "true"
+      - key: DEBUG
+        value: "false"
+      - key: APP_BASE_URL
+        value: https://shield-phishguard-demo.onrender.com
+      - key: ALLOWED_HOSTS
+        value: shield-phishguard-demo.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://shield-phishguard-demo.onrender.com
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: DEMO_LOGIN_EMAIL
+        sync: false
+      - key: DEMO_LOGIN_PASSWORD
+        sync: false
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: MFA_REQUIRED
+        value: "false"
+      - key: EXTERNAL_EMAIL_ENABLED
+        value: "false"

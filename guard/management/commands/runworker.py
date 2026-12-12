@@ -1,5 +1,5 @@
 import time
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand,CommandError
 from django.db import close_old_connections
 from django.conf import settings
 from guard.worker import run_one,maintenance
@@ -7,6 +7,8 @@ class Command(BaseCommand):
     help='Run durable MySQL jobs. --once processes one bounded batch and exits.'
     def add_arguments(self,parser): parser.add_argument('--once',action='store_true')
     def handle(self,*args,**options):
+        if settings.PUBLIC_DEMO_MODE:
+            raise CommandError('The background worker is disabled in public demo mode.')
         last=0
         try:
             while True:
